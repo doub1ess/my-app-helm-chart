@@ -1,0 +1,9 @@
+apiVersion: v2
+name: my-app-chart
+description: Helm chart for my web application
+type: application
+version: 0.1.0
+appVersion: 1.0.0
+maintainers:
+  - name: Stepan Shiian
+    email: email@example.com

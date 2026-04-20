@@ -1,0 +1,34 @@
+# Количество реплик
+replicaCount: 1
+
+# Настройки образа
+image:
+  repository: doubless25/app-k8s
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Настройки сервиса
+service:
+  type: NodePort
+  port: 8080
+  targetPort: 8080
+  nodePort: 30080
+  name: my-app-service
+
+# Настройки деплоймента
+deployment:
+  name: my-app-deployment
+  labels:
+    app: my-app
+
+# Ресурсы контейнера
+resources:
+  limits:
+    memory: "512Mi"
+    cpu: "500m"
+  requests:
+    memory: "256Mi"
+    cpu: "250m"
+
+# Настройки проброса портов
+containerPort: 8080
